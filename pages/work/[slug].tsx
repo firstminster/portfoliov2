@@ -150,23 +150,25 @@ export default function CaseStudy({ slug }: Props) {
                     ))}
 
                     {/* Decisions / learnings */}
-                    <section className="mt-14">
-                        <SectionHeading>{cs.decisions.heading}</SectionHeading>
-                        <ul className="mt-5 flex flex-col gap-3">
-                            {cs.decisions.items.map((d) => (
-                                <li key={d} className="flex gap-3 text-textLight/90">
-                                    <FiCheck className="mt-1 shrink-0 text-textGreen" />
-                                    <span>{d}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                    {cs?.decisions && (
+                        <section className="mt-14">
+                            <SectionHeading>{cs?.decisions?.heading}</SectionHeading>
+                            <ul className="mt-5 flex flex-col gap-3">
+                                {cs?.decisions?.items?.map((d) => (
+                                    <li key={d} className="flex gap-3 text-textLight/90">
+                                        <FiCheck className="mt-1 shrink-0 text-textGreen" />
+                                        <span>{d}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
 
                     {/* Outcomes */}
                     <section className="mt-14">
-                        <SectionHeading>{cs.outcomes.heading}</SectionHeading>
+                        <SectionHeading>{cs?.outcomes?.heading}</SectionHeading>
                         <div className="mt-5 grid gap-4 mdl:grid-cols-3">
-                            {cs.outcomes.items.map((o) => (
+                            {cs?.outcomes?.items?.map((o) => (
                                 <div key={o.label} className="rounded-xl border border-cardBorder bg-cardBg p-5">
                                     <p className={`font-titleFont text-3xl font-bold ${accent}`}>{o.value}</p>
                                     <p className="mt-1.5 text-sm text-textDark">{o.label}</p>

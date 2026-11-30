@@ -96,8 +96,8 @@ export interface Project {
       items: { icon?: IconKey; title: string; body: string }[];
     };
     galleries: Gallery[];
-    decisions: { heading: string; items: string[] };
-    outcomes: { heading: string; items: Stat[] };
+    decisions?: { heading: string; items: string[] };
+    outcomes?: { heading: string; items: Stat[] };
     stack: string[];
     footerLink?: LinkItem;
   };
@@ -193,8 +193,8 @@ export const projects: Project[] = [
       ],
       meta: [
         { label: "My role", value: "Full-stack engineer" },
-        { label: "Timeline", value: "[Month year] – [Month year]" },
-        { label: "Team", value: "[e.g. me + 1 backend dev + designer]" },
+        // { label: "Timeline", value: "[Month year] – [Month year]" },
+        // { label: "Team", value: "[e.g. me + 1 backend dev + designer]" },
         { label: "Platforms", value: "iOS · Android · Web" },
       ],
       hero: {
@@ -209,7 +209,7 @@ export const projects: Project[] = [
       },
       problem: {
         heading: "The problem",
-        body: "[2–3 sentences in your words: what Nu3care needed, e.g. users, dieticians, kitchens and pharmacies were coordinating meal plans and orders by hand, and the client wanted one platform connecting all of them.]",
+        body: "Generic diet apps ignore African foods and prices; professional nutrition advice is scarce and costly; healthy meals and supplements are hard to find",
       },
       built: {
         heading: "What I built",
@@ -227,7 +227,7 @@ export const projects: Project[] = [
           {
             icon: "database",
             title: "Backend API",
-            body: "Node.js and MongoDB API serving the app and all five dashboards: [auth, orders, meal plans, whatever it handles].",
+            body: "Node.js and MongoDB API serving the app and all five dashboards: auth, orders, meal plans, whatever it handles.",
           },
           {
             icon: "download",
@@ -244,7 +244,7 @@ export const projects: Project[] = [
           shots: [
             { src: `${NU3_APP}/app-onboarding.png`, caption: "Onboarding" },
             { src: `${NU3_APP}/app-home.png`, caption: "Home and services" },
-            { src: `${NU3_APP}/app-scan.png`, caption: "Meal scanning" },
+            { src: `${NU3_APP}/app-scan.png`, caption: "AI Meal scanning" },
             { src: `${NU3_APP}/app-mealplan.png`, caption: "Weekly meal plan" },
             {
               src: `${NU3_APP}/app-meal-detail.png`,
@@ -280,25 +280,25 @@ export const projects: Project[] = [
           ],
         },
       ],
-      decisions: {
-        heading: "Key decisions",
-        items: [
-          "[e.g. Chose React Native so one codebase covered iOS and Android]",
-          "[e.g. How you structured role permissions so each dashboard only shows what that role needs]",
-          "[A hard problem you solved, e.g. an App Store rejection and how you fixed it]",
-        ],
-      },
-      outcomes: {
-        heading: "Outcome",
-        items: [
-          { value: "2 stores", label: "Live on the App Store and Google Play" },
-          { value: "5 roles", label: "Served from one platform" },
-          {
-            value: "[X]",
-            label: "[Downloads, users or orders, if you can share it]",
-          },
-        ],
-      },
+      // decisions: {
+      //   heading: "Key decisions",
+      //   items: [
+      //     "[e.g. Chose React Native so one codebase covered iOS and Android]",
+      //     "[e.g. How you structured role permissions so each dashboard only shows what that role needs]",
+      //     "[A hard problem you solved, e.g. an App Store rejection and how you fixed it]",
+      //   ],
+      // },
+      // outcomes: {
+      //   heading: "Outcome",
+      //   items: [
+      //     { value: "2 stores", label: "Live on the App Store and Google Play" },
+      //     { value: "5 roles", label: "Served from one platform" },
+      //     {
+      //       value: "[X]",
+      //       label: "[Downloads, users or orders, if you can share it]",
+      //     },
+      //   ],
+      // },
       stack: [
         "React Native",
         "React",
@@ -356,12 +356,12 @@ export const projects: Project[] = [
       ],
       meta: [
         { label: "My role", value: "Full-stack engineer" },
-        { label: "Timeline", value: "[Month year] – present" },
-        {
-          label: "Team",
-          value: "[e.g. solo, with school admin as stakeholder]",
-        },
-        { label: "Users", value: "Parents · staff · admins" },
+        // { label: "Timeline", value: "[Month year] – present" },
+        // {
+        //   label: "Team",
+        //   value: "[e.g. solo, with school admin as stakeholder]",
+        // },
+        // { label: "Users", value: "Parents · staff · admins" },
       ],
       hero: {
         type: "gallery",
@@ -379,7 +379,7 @@ export const projects: Project[] = [
       },
       problem: {
         heading: "The problem",
-        body: "[2–3 sentences in your words, e.g. admissions, fee payments and student records were handled on paper and spreadsheets, so parents had no easy way to apply or pay online and staff spent hours reconciling records.]",
+        body: "Admissions, fee payments and student records were handled on paper and spreadsheets, so parents had no easy way to apply or pay online and staff spent hours reconciling records.",
       },
       built: {
         heading: "What I built",
@@ -397,7 +397,7 @@ export const projects: Project[] = [
           {
             icon: "database",
             title: "Backend API",
-            body: "Node.js and Express with PostgreSQL: [auth and roles, student records, fees, results]. In progress.",
+            body: "Node.js and Express with PostgreSQL: auth and roles, student records, fees, results. In progress.",
           },
         ],
       },
@@ -428,25 +428,25 @@ export const projects: Project[] = [
           ],
         },
       ],
-      decisions: {
-        heading: "Key decisions",
-        items: [
-          "[e.g. Chose PostgreSQL because students, classes, fees and results are closely related records]",
-          "[e.g. How you designed roles so parents, teachers and admins each see only their own data]",
-          "[e.g. Shipping the website first so admissions went online while the portal was still being built]",
-        ],
-      },
-      outcomes: {
-        heading: "Outcome so far",
-        items: [
-          { value: "Live", label: "Public website with online admissions" },
-          { value: "[X]", label: "[Online applications or payments received]" },
-          {
-            value: "[Next]",
-            label: "[Portal launch target or next milestone]",
-          },
-        ],
-      },
+      // decisions: {
+      //   heading: "Key decisions",
+      //   items: [
+      //     "[e.g. Chose PostgreSQL because students, classes, fees and results are closely related records]",
+      //     "[e.g. How you designed roles so parents, teachers and admins each see only their own data]",
+      //     "[e.g. Shipping the website first so admissions went online while the portal was still being built]",
+      //   ],
+      // },
+      // outcomes: {
+      //   heading: "Outcome so far",
+      //   items: [
+      //     { value: "Live", label: "Public website with online admissions" },
+      //     { value: "[X]", label: "[Online applications or payments received]" },
+      //     {
+      //       value: "[Next]",
+      //       label: "[Portal launch target or next milestone]",
+      //     },
+      //   ],
+      // },
       stack: [
         "Next.js",
         "TypeScript",
@@ -456,7 +456,7 @@ export const projects: Project[] = [
         "Express",
         "PostgreSQL",
       ],
-      footerLink: { label: "Live demo", href: LINKS.k12Live, external: true },
+      // footerLink: { label: "Live demo", href: LINKS.k12Live, external: true },
     },
   },
   {
@@ -554,22 +554,22 @@ export const projects: Project[] = [
         ],
       },
       galleries: [],
-      decisions: {
-        heading: "What I learned",
-        items: [
-          "[A real snag, e.g. getting SES out of sandbox mode, or CloudFront cache invalidation on deploy]",
-          "[How it compares with DigitalOcean and Vercel for a client project]",
-          "[What you'd do next, e.g. moving a Node.js API like the school platform's onto Lambda or ECS]",
-        ],
-      },
-      outcomes: {
-        heading: "Results",
-        items: [
-          { value: `${AWS_MONTHLY_COST}/mo`, label: "Running cost" },
-          { value: "[XX]", label: "Lighthouse performance score" },
-          { value: "[X] min", label: "From git push to live" },
-        ],
-      },
+      // decisions: {
+      //   heading: "What I learned",
+      //   items: [
+      //     "[A real snag, e.g. getting SES out of sandbox mode, or CloudFront cache invalidation on deploy]",
+      //     "[How it compares with DigitalOcean and Vercel for a client project]",
+      //     "[What you'd do next, e.g. moving a Node.js API like the school platform's onto Lambda or ECS]",
+      //   ],
+      // },
+      // outcomes: {
+      //   heading: "Results",
+      //   items: [
+      //     { value: `${AWS_MONTHLY_COST}/mo`, label: "Running cost" },
+      //     { value: "[XX]", label: "Lighthouse performance score" },
+      //     { value: "[X] min", label: "From git push to live" },
+      //   ],
+      // },
       stack: [
         "Next.js",
         "AWS CDK",
