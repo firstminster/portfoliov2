@@ -514,8 +514,8 @@ export const projects: Project[] = [
       actions: [],
       meta: [
         { label: "Role", value: "Solo: build and infrastructure" },
-        { label: "Timeline", value: "[Month year]" },
-        { label: "Monthly cost", value: `≈ ${AWS_MONTHLY_COST}` },
+        // { label: "Timeline", value: "[Month year]" },
+        // { label: "Monthly cost", value: `≈ ${AWS_MONTHLY_COST}` },
         { label: "Certification", value: "AWS Cloud Practitioner" },
       ],
       hero: {
@@ -530,7 +530,7 @@ export const projects: Project[] = [
       },
       problem: {
         heading: "Why I did it",
-        body: "I'd deployed production apps on DigitalOcean and Vercel and earned the AWS Cloud Practitioner certificate, but I wanted real hands-on time with AWS. Rebuilding my own site's infrastructure was a low-risk way to learn the core services end to end, including what they cost.",
+        body: "I had deployed production apps on DigitalOcean and Vercel and earned the AWS Cloud Practitioner certification, but I lacked hands-on experience with AWS itself. Rebuilding my own site's infrastructure was a low-risk way to learn the core services end to end, costs included.",
       },
       built: {
         heading: "What I set up",
