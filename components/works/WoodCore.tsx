@@ -57,14 +57,14 @@ const WoodCore = () => {
           composable architecture, so institutions could enable only the modules
           they needed.
         </li>
-        <li className="flex gap-2 text-textDark">
+        {/* <li className="flex gap-2 text-textDark">
           <span className="text-textGreen mt-1">
             <TiArrowForward />
           </span>
           Implemented role-based access in the UI for admins, loan officers and
           tellers, protecting sensitive financial data in line with banking
           security requirements.
-        </li>
+        </li> */}
       </ul>
     </motion.div>
   );

@@ -4,10 +4,11 @@
 // TODO: replace placeholder links/values with the real ones.
 export const LINKS = {
   github: "https://github.com/firstminster",
-  portfolioRepo: "https://github.com/firstminster", // TODO: portfolio / CDK repo URL
+  portfolioRepo: "https://github.com/firstminster/portfoliov2", // TODO: portfolio / CDK repo URL
   nu3careSite: "#", // TODO: Nu3care live site
   appStore: "https://apps.apple.com/us/app/nu3care/id6761327054", // TODO: Nu3care App Store URL
-  googlePlay: "https://play.google.com/store/apps/details?id=com.nu3careplus.nu3care", // TODO: Nu3care Google Play URL
+  googlePlay:
+    "https://play.google.com/store/apps/details?id=com.nu3careplus.nu3care", // TODO: Nu3care Google Play URL
   k12Live: "https://dayspringacademy.co/",
   k12Portal: "https://portal.dayspringacademy.co/",
 };
