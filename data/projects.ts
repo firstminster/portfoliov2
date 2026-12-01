@@ -209,7 +209,7 @@ export const projects: Project[] = [
       },
       problem: {
         heading: "The problem",
-        body: "Generic diet apps ignore African foods and prices; professional nutrition advice is scarce and costly; healthy meals and supplements are hard to find",
+        body: "Generic diet apps ignore African foods and prices; professional nutrition advice is scarce and costly, and healthy meals and supplements are hard to find.",
       },
       built: {
         heading: "What I built",
@@ -227,7 +227,7 @@ export const projects: Project[] = [
           {
             icon: "database",
             title: "Backend API",
-            body: "Node.js and MongoDB API serving the app and all five dashboards: auth, orders, meal plans, whatever it handles.",
+            body: "Node.js and MongoDB API serving the app and all five dashboards: authentication, orders, meal plans and more.",
           },
           {
             icon: "download",
@@ -244,7 +244,7 @@ export const projects: Project[] = [
           shots: [
             { src: `${NU3_APP}/app-onboarding.png`, caption: "Onboarding" },
             { src: `${NU3_APP}/app-home.png`, caption: "Home and services" },
-            { src: `${NU3_APP}/app-scan.png`, caption: "AI Meal scanning" },
+            { src: `${NU3_APP}/app-scan.png`, caption: "AI meal scanning" },
             { src: `${NU3_APP}/app-mealplan.png`, caption: "Weekly meal plan" },
             {
               src: `${NU3_APP}/app-meal-detail.png`,
@@ -344,7 +344,7 @@ export const projects: Project[] = [
       ],
       title:
         "K-12 School Platform: one system for admissions, records and fees",
-      lede: "For a private K-12 school, I built the public website, I'm building the student portal, and I'm building the Node.js and PostgreSQL API that connects them.",
+      lede: "For a private K-12 school, I built the public website and am now building the student portal and the Node.js and PostgreSQL API that connects them.",
       actions: [
         {
           label: "View live site",

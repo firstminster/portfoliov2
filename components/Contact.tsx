@@ -11,9 +11,9 @@ const Contact = () => {
       </p>
       <h2 className="font-titleFont text-5xl font-semibold">Get In Touch</h2>
       <p className="max-w-[600px] text-center text-textDark">
-        Let's connect! Whether you're seeking a collaborator on an exciting
-        project or just want to geek out about the latest in tech. Looking
-        forward to connecting with fellow creators and innovators! 🚀
+        Let's connect! Whether you're looking for a collaborator on an exciting
+        project or just want to geek out about the latest in tech, I'd love to
+        hear from you. 🚀
         {/* Let’s have a conversation! I’d love to hear about what you’re working on and find a way to contribute. */}
         {/* Although I'm not currently looking for any new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you! */}
       </p>

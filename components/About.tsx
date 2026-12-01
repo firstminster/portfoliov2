@@ -18,9 +18,9 @@ const About = () => {
             {/* Hey there! 👋🏽 I'm Harry, a passionate frontend developer with a love for crafting seamless web experiences. My coding journey started as a curiosity and evolved into a full-blown passion. */}
           </p>
           <p className="">
-            I've spent the last few years building products in fintech, HR and
-            payroll, and employee benefits, at SalarioPay, Woodcore and
-            Usemotherboard. Alongside that, I've delivered projects for clients:
+            I've spent the last few years building products in payroll, banking
+            and employee benefits at SalarioPay, Woodcore and Usemotherboard.
+            Alongside that, I've delivered client projects:
             the Nu3care mobile app (React Native, live on iOS and Android), its
             role-based web dashboards, and a website, student portal and Node.js
             backend for a K-12 school.
@@ -46,8 +46,8 @@ const About = () => {
           <p>
             I care about turning complex workflows like payroll, admissions and
             benefits into interfaces people find simple, and about shipping them
-            reliably. Right now I'm growing deeper into cloud. I'm AWS Certified
-            Cloud Practitioner, currently moving my work onto AWS.
+            reliably. Right now I'm going deeper into cloud. I'm an AWS Certified
+            Cloud Practitioner, and I'm moving my own projects onto AWS.
             {/* My journey isn't just about the code; it's about the people and
             stories behind each project. Collaborating with diverse teams, I've
             learned that the best solutions emerge from a mix of perspectives. */}
