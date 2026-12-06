@@ -70,7 +70,7 @@ const Banner = () => {
           View Work
         </Link>
         <a
-          href="/assets/resume/chinecherem-promise-harry-resume-v1.pdf"
+          href="/assets/resume/Chinecherem-promise-harry-resume-v1.pdf"
           download="Chinecherem-promise-Harry-resume.pdf"
           className="w-full sm:w-44 lgl:w-52 h-12 lgl:h-14 inline-flex items-center justify-center text-sm font-titleFont border border-textGreen rounded-md bg-textGreen text-bodyColor tracking-wide hover:opacity-90 duration-300"
         >

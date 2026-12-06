@@ -9,11 +9,13 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1185.0",
     "@vercel/speed-insights": "^1.0.10",
     "framer-motion": "^10.16.16",
     "next": "^14.2.35",
     "react": "^18",
     "react-dom": "^18",
+    "react-hook-form": "^7.93.0",
     "react-icons": "^4.12.0",
     "tailwind-scrollbar": "^3.0.5"
   },
