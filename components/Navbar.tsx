@@ -4,7 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { MdOutlineClose } from "react-icons/md";
-import { getNavbarHeight, getScrollContainer, scrollToSection } from "@/lib/scrollToSection";
+import {
+  getNavbarHeight,
+  getScrollContainer,
+  scrollToSection,
+} from "@/lib/scrollToSection";
 import { TbBrandGithub } from "react-icons/tb";
 import {
   SlSocialFacebook,
@@ -16,6 +20,24 @@ import {
 const Navbar = () => {
   const ref = useRef<string | any>("");
   const [showMenu, setShowMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    const email = "chipromiseharry@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = email;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   // Scroll spy: highlight the nav link of the section currently in view
   useEffect(() => {
@@ -32,12 +54,16 @@ const Navbar = () => {
       });
       // At the very bottom of the page, the last section should win
       const atBottom = container
-        ? container.scrollTop + container.clientHeight >= container.scrollHeight - 2
-        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        ? container.scrollTop + container.clientHeight >=
+          container.scrollHeight - 2
+        : window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
       if (atBottom) current = ids[ids.length - 1];
       document.querySelectorAll(".nav-link").forEach((link) => {
         // next/link renders hrefs as "/#id", so match on the hash part only
-        const active = !!current && (link.getAttribute("href") ?? "").endsWith(`#${current}`);
+        const active =
+          !!current &&
+          (link.getAttribute("href") ?? "").endsWith(`#${current}`);
         link.classList.toggle("active", active);
       });
     };
@@ -74,7 +100,10 @@ const Navbar = () => {
   // shadow-navbarShadow
 
   return (
-    <div id="site-navbar" className="w-full h-20 lg:h-[12vh] sticky top-0 z-50 bg-bodyColor px-4">
+    <div
+      id="site-navbar"
+      className="w-full h-20 lg:h-[12vh] sticky top-0 z-50 bg-bodyColor px-4"
+    >
       <div className="max-w-container h-full mx-auto py-1 font-titleFont flex items-center justify-between">
         <Link onClick={handleScroll} href="#home">
           <motion.div
@@ -144,7 +173,7 @@ const Navbar = () => {
             </Link>
           </ul>
           {/* /assets/resume.pdf */}
-          <a href="https://standardresume.co/r/firstminster" target="_blank">
+          {/* <a href="https://standardresume.co/r/firstminster" target="_blank">
             <motion.button
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -153,7 +182,7 @@ const Navbar = () => {
             >
               Resume
             </motion.button>
-          </a>
+          </a> */}
         </div>
         {/* Small Icon section */}
         <div
@@ -166,7 +195,9 @@ const Navbar = () => {
         </div>
         {showMenu && (
           <div
-            ref={(node) => { ref.current = node }}
+            ref={(node) => {
+              ref.current = node;
+            }}
             onClick={handleClick}
             className="absolute lg:hidden top-0 right-0 w-full h-screen bg-[#000000] bg-opacity-50 flex flex-col items-end "
           >
@@ -239,7 +270,7 @@ const Navbar = () => {
                   </Link>
                 </ul>
                 {/* /assets/resume.pdf */}
-                <a
+                {/* <a
                   href="https://standardresume.co/r/firstminster"
                   target="_blank"
                 >
@@ -251,7 +282,7 @@ const Navbar = () => {
                   >
                     Resume
                   </motion.button>
-                </a>
+                </a> */}
                 <div className="flex gap-4">
                   <motion.a
                     initial={{ y: 20, opacity: 0 }}
@@ -306,8 +337,11 @@ const Navbar = () => {
                   transition={{ delay: 1.2, ease: "easeIn" }}
                   className="text-sm w-72 tracking-widest text-textGreen text-center mt-4"
                   href="mailto:chipromiseharry@gmail.com"
+                  onClick={copyEmail}
                 >
-                  <p>chipromiseharry@gmail.com</p>
+                  <p>
+                    {copied ? "Email copied!" : "chipromiseharry@gmail.com"}
+                  </p>
                 </motion.a>
               </div>
             </motion.div>
