@@ -463,14 +463,14 @@ export const projects: Project[] = [
     accent: "amber",
     categories: ["cloud"],
     seoDescription:
-      "Case study: moving this portfolio from Vercel to AWS — Amplify Hosting, a contact form that sends through Amazon SES, and least-privilege IAM.",
+      "Case study: moving this portfolio from Vercel to AWS — Amplify Hosting, a contact form that sends through Amazon SES, least-privilege IAM and a budget alert.",
     card: {
       tags: [
         { label: "Cloud", variant: "amber" },
         { label: "Personal", variant: "indigo" },
       ],
       title: "This portfolio, on AWS",
-      summary: "Moved from Vercel to AWS: Amplify Hosting for the Next.js app and a contact form that sends email through Amazon SES.",
+      summary: "Moved from Vercel to AWS: Amplify Hosting for the Next.js app, a contact form that sends email through Amazon SES, and a $5 monthly budget alert.",
       stack: ["Next.js", "AWS Amplify", "Amazon SES"],
       links: [
         {
@@ -497,7 +497,7 @@ export const projects: Project[] = [
             ],
           },
         ],
-        note: "IAM role for SES access · env vars set in Amplify",
+        note: "+ AWS Budgets alert ($5/month) · IAM role for SES access",
       },
     },
     caseStudy: {
@@ -522,6 +522,7 @@ export const projects: Project[] = [
           "Domain and DNS stay at Namecheap, pointed at Amplify",
           "Deploys on every push through Amplify's build pipeline",
           "SES credentials come from the Amplify compute role, no access keys",
+          "AWS Budgets alert at $5 a month",
         ],
       },
       problem: {
@@ -538,6 +539,10 @@ export const projects: Project[] = [
           {
             title: "Contact form with SES",
             body: "A Next.js API route validates the message (with a honeypot field against bots) and sends it to my inbox through Amazon SES. Replying in my mail client answers the visitor directly.",
+          },
+          {
+            title: "Cost guardrail",
+            body: "An AWS Budgets alert on a $5 monthly budget emails me if spend starts to climb, so a mistake can't turn into a surprise bill.",
           },
           {
             title: "Secure access and config",
@@ -568,6 +573,7 @@ export const projects: Project[] = [
         "AWS Amplify",
         "Amazon SES",
         "IAM",
+        "AWS Budgets",
       ],
       footerLink: {
         label: "Code on GitHub",
