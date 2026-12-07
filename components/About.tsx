@@ -24,46 +24,13 @@ const About = () => {
             the Nu3care mobile app (React Native, live on iOS and Android), its
             role-based web dashboards, and a website, student portal and Node.js
             backend for a K-12 school.
-            {/* Since diving into the coding world, I've been on a mission to create
-            not just websites, but digital experiences that leave an impact.
-            Over the years,{" "}
-            <span className="text-textLight hover:text-textGreen duration-300">
-              I've had the pleasure of covering more than 2 million lines of
-              code with unit tests
-            </span>
-            , ensuring the robustness of my creations. */}
           </p>
-          {/* <p>
-            What drew me to frontend development? It's the perfect blend of
-            creativity and logic. I revel in the challenge of turning a design
-            concept into a functional, beautiful reality.{" "}
-            <span className="text-textLight hover:text-textGreen duration-300">
-              Whether it's building with React, Next.js, or diving into the
-              latest frontend frameworks
-            </span>
-            , I thrive on staying ahead of the curve.
-          </p> */}
           <p>
             I care about turning complex workflows like payroll, admissions and
             benefits into interfaces people find simple, and about shipping them
             reliably. Right now I'm going deeper into cloud. I'm an AWS Certified
-            Cloud Practitioner, and I'm moving my own projects onto AWS.
-            {/* My journey isn't just about the code; it's about the people and
-            stories behind each project. Collaborating with diverse teams, I've
-            learned that the best solutions emerge from a mix of perspectives. */}
+            Cloud Practitioner, and this site runs on AWS.
           </p>
-          {/* <p>
-            Here's a peek at some of my achievements:
-            <span className="text-textLight hover:text-textGreen duration-300">
-              {" "}
-              boosting website performance by 30%
-            </span>
-            , creating user interfaces that resulted in a{" "}
-            <span className="text-textLight hover:text-textGreen duration-300">
-              20% increase in user engagement
-            </span>
-            —the numbers tell a story of dedication and impact.
-          </p> */}
           <p>Technologies I've been working with recently:</p>
           <ul className="max-w-[450px] text-sm font-titleFont grid grid-cols-2 gap-2 mt-6">
             <li className="flex items-center gap-2">
@@ -91,24 +58,24 @@ const About = () => {
               </span>
               Node.js & Express
             </li>
-            {/* <li className="flex items-center gap-2">
+            <li className="flex items-center gap-2">
               <span>
                 <AiFillThunderbolt className="text-textGreen" />
               </span>
-              Typescript
-            </li> */}
+              PostgreSQL
+            </li>
             {/* <li className="flex items-center gap-2">
               <span>
                 <AiFillThunderbolt className="text-textGreen" />
               </span>
               Express.js
             </li> */}
-            {/* <li className="flex items-center gap-2">
+            <li className="flex items-center gap-2">
               <span>
                 <AiFillThunderbolt className="text-textGreen" />
               </span>
               MongoDB
-            </li> */}
+            </li>
             <li className="flex items-center gap-2">
               <span>
                 <AiFillThunderbolt className="text-textGreen" />
