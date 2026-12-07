@@ -112,17 +112,15 @@ const awsFlowRows: FlowRow[] = [
     title: "Serving the site",
     nodes: [
       { label: "Visitor", sub: "Browser", neutral: true },
-      { label: "Route 53", sub: "firstminster.dev DNS" },
-      { label: "CloudFront + ACM", sub: "CDN and HTTPS" },
-      { label: "S3 / Amplify", sub: "Next.js static build" },
+      { label: "Namecheap", sub: "firstminster.dev DNS" },
+      { label: "AWS Amplify Hosting", sub: "CDN, HTTPS, Next.js SSR" },
     ],
   },
   {
     title: "Contact form",
     nodes: [
       { label: "Form submit", sub: "fetch POST", neutral: true },
-      { label: "API Gateway", sub: "HTTP API, rate-limited" },
-      { label: "Lambda", sub: "Node.js, validates input" },
+      { label: "Next.js API route", sub: "Validates input, honeypot" },
       { label: "SES", sub: "Email to my inbox" },
     ],
   },
@@ -465,15 +463,15 @@ export const projects: Project[] = [
     accent: "amber",
     categories: ["cloud"],
     seoDescription:
-      "Case study: moving this portfolio from Vercel to AWS — CloudFront hosting, a serverless contact form, infrastructure as code and cost guardrails.",
+      "Case study: moving this portfolio from Vercel to AWS — Amplify Hosting, a contact form that sends through Amazon SES, and least-privilege IAM.",
     card: {
       tags: [
         { label: "Cloud", variant: "amber" },
         { label: "Personal", variant: "indigo" },
       ],
       title: "This portfolio, on AWS",
-      summary: `Moved from Vercel to AWS: CDN hosting, a serverless contact form, and a budget alert so it stays at about ${AWS_MONTHLY_COST} a month.`,
-      stack: ["Next.js", "AWS Lambda", "CloudFront", "AWS CDK"],
+      summary: "Moved from Vercel to AWS: Amplify Hosting for the Next.js app and a contact form that sends email through Amazon SES.",
+      stack: ["Next.js", "AWS Amplify", "Amazon SES"],
       links: [
         {
           label: "How it's built",
@@ -487,21 +485,19 @@ export const projects: Project[] = [
         rows: [
           {
             nodes: [
-              { label: "Route 53" },
-              { label: "CloudFront" },
-              { label: "Amplify / S3" },
+              { label: "Namecheap DNS" },
+              { label: "Amplify Hosting" },
             ],
           },
           {
             nodes: [
               { label: "Contact form" },
-              { label: "API Gateway" },
-              { label: "Lambda" },
+              { label: "API route" },
               { label: "SES" },
             ],
           },
         ],
-        note: "+ AWS Budgets alert · infrastructure in CDK (TypeScript)",
+        note: "IAM role for SES access · env vars set in Amplify",
       },
     },
     caseStudy: {
@@ -509,8 +505,8 @@ export const projects: Project[] = [
         { label: "Cloud", variant: "amber" },
         { label: "Personal project", variant: "indigo" },
       ],
-      title: "This portfolio, on AWS: hosting, serverless and cost control",
-      lede: "I moved this site from Vercel to AWS to get hands-on with the services clients actually use: a CDN, serverless functions, infrastructure as code and billing guardrails.",
+      title: "This portfolio, on AWS: hosting and email with Amplify and SES",
+      lede: "I moved this site from Vercel to AWS to get hands-on with AWS services clients actually use: managed hosting and transactional email, with least-privilege access.",
       actions: [],
       meta: [
         { label: "Role", value: "Solo: build and infrastructure" },
@@ -523,33 +519,29 @@ export const projects: Project[] = [
         heading: "Architecture",
         rows: awsFlowRows,
         footnotes: [
-          "Everything defined in AWS CDK (TypeScript)",
-          "Deploys via GitHub Actions",
-          "AWS Budgets alert",
+          "Domain and DNS stay at Namecheap, pointed at Amplify",
+          "Deploys on every push through Amplify's build pipeline",
+          "SES credentials come from the Amplify compute role, no access keys",
         ],
       },
       problem: {
         heading: "Why I did it",
-        body: "I had deployed production apps on DigitalOcean and Vercel and earned the AWS Cloud Practitioner certification, but I lacked hands-on experience with AWS itself. Rebuilding my own site's infrastructure was a low-risk way to learn the core services end to end, costs included.",
+        body: "I had deployed production apps on DigitalOcean and Vercel and earned the AWS Cloud Practitioner certification, but I lacked hands-on experience with AWS itself. Moving my own site was a low-risk way to learn the core services end to end.",
       },
       built: {
         heading: "What I set up",
         items: [
           {
             title: "Hosting and CDN",
-            body: "Static Next.js build served from [S3 behind CloudFront / Amplify Hosting], with HTTPS from ACM and DNS in Route 53.",
+            body: "The Next.js app is hosted on AWS Amplify Hosting, which provides the CDN and managed HTTPS certificate. The domain stays on Namecheap, with its DNS records pointing at Amplify.",
           },
           {
-            title: "Serverless contact form",
-            body: "API Gateway calls a Node.js Lambda that validates the message and sends it with SES. No server to keep running.",
+            title: "Contact form with SES",
+            body: "A Next.js API route validates the message (with a honeypot field against bots) and sends it to my inbox through Amazon SES. Replying in my mail client answers the visitor directly.",
           },
           {
-            title: "Infrastructure as code",
-            body: "The whole stack is defined in AWS CDK with TypeScript, so it can be rebuilt or torn down with one command.",
-          },
-          {
-            title: "Cost guardrails",
-            body: `An AWS Budgets alert at ${AWS_MONTHLY_COST} a month, and least-privilege IAM roles for the Lambda and deploy pipeline.`,
+            title: "Secure access and config",
+            body: "The API route reaches SES through the Amplify compute role, so there are no access keys in the code. Sender and recipient addresses are environment variables passed in at build time from amplify.yml.",
           },
         ],
       },
@@ -572,16 +564,13 @@ export const projects: Project[] = [
       // },
       stack: [
         "Next.js",
-        "AWS CDK",
         "TypeScript",
-        "CloudFront",
-        "Route 53",
-        "API Gateway",
-        "AWS Lambda",
-        "SES",
+        "AWS Amplify",
+        "Amazon SES",
+        "IAM",
       ],
       footerLink: {
-        label: "CDK code on GitHub",
+        label: "Code on GitHub",
         href: LINKS.portfolioRepo,
         external: true,
       },
